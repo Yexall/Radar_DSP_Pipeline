@@ -1,0 +1,13 @@
+# ==============================================================================
+#                                 Git Ignore
+# ==============================================================================
+
+# Object Files (Intermediate Machine Snapshots)
+*.o
+
+# Main Target Executable Binary
+radar
+
+# Operating System Leftovers
+.DS_Store
+Thumbs.db

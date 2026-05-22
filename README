@@ -1,0 +1,54 @@
+# Hardware-Accelerated Radar DSP Pipeline in Modern C++
+
+An architecture-aware, high-performance Digital Signal Processing (DSP) pipeline implemented from scratch in C++17. This project models an embedded Frequency-Modulated Continuous-Wave (FMCW) radar system, bridging low-level computer architecture principles (memory alignment, vectorization, multi-threading) with real-time aerospace digital signal processing requirements.
+
+**Target Environment:** POSIX Linux (Ubuntu OS / ARMv8 Cortex-A76 Raspberry Pi 5 Deployment).  
+*(Note: System architecture decoupled to support Win32/x86_64 ports in future optimization phases).*
+
+---
+
+## Key Architectural Features
+
+* **Structure of Arrays (SoA) Data Cube:** Designed an independent, parallel-lane memory architecture for decoupled Complex Signal Handling (In-Phase/Quadrature tracks).
+* **64-Byte Cache-Line Alignment:** Implemented custom low-level memory allocations via POSIX `posix_memalign` to map perfectly to modern hardware cache lines, explicitly preventing unaligned cache misses and optimizing CPU fetches.
+* **Zero-Overhead Memory Safety (RAII):** Utilized custom deleter-bound smart pointers (`std::unique_ptr`) to maintain bare-metal control of heap boundaries without raw pointer exposure, manual tracking, or memory leakage.
+* **Compile-Time Determinism:** Leveraged C++17 execution control rules for robust, predictable compilation profiles required in mission-critical applications.
+
+---
+
+## Project Roadmap & Pipeline Stages
+
+1. **Phase 1: Memory Architecture & Framework** ── *(Complete)*
+   * Custom memory-aligned, multi-dimensional array abstraction layer.
+2. **Phase 2: Synthetic FMCW Signal Generation** ── *(In Progress)*
+   * Simulating real-world moving targets using Complex Linear Frequency Modulation (LFM) Chirps.
+3. **Phase 3: Range & Doppler Processing Engine** ── *(Planned)*
+   * Fixed-point and floating-point Fourier transforms (FFT) for velocity and target tracking.
+4. **Phase 4: SIMD & Multi-Threaded Acceleration** ── *(Planned)*
+   * Hardware vectorization (ARM NEON / x86 AVX2) and OpenMP parallel scheduling.
+
+---
+
+## Repository Structure
+
+```text
+hardware-accelerated-radar-dsp/
+├── Makefile                    # Automated compilation script with optimization rules
+├── README.md                   # System architecture overview and documentation
+├── include/
+│   ├── radar_config.hpp        # Multi-dimensional geometry and smart memory interfaces
+│   └── signal_generator.hpp    # Physical radar parameters and signal generation contracts
+└── src/
+    ├── main.cpp                # Pipeline execution driver and runtime validation
+    ├── radar_config.cpp        # OS-level aligned memory allocation mechanisms
+    └── signal_generator.cpp    # Physics-based synthetic signal generation routines
+
+---
+
+## Compilation & Execution
+
+The system features a lightweight build architecture requiring a C++17 compliant compiler (`g++` or `clang++`).
+
+* Building codebase: make
+* Run code: ./radar
+* Cleanup: make clean
